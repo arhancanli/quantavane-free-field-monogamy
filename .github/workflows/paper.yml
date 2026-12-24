@@ -1,0 +1,35 @@
+name: Build paper
+# Compiles paper/main.tex and makes overview images of the pages. Runs on branches build-** or by hand.
+on:
+  push:
+    branches: ['build-**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  paper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tectonic and poppler
+        run: |
+          curl -sSfL https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%400.15.0/tectonic-0.15.0-x86_64-unknown-linux-musl.tar.gz | tar -xz
+          sudo apt-get install -y -qq poppler-utils imagemagick > /dev/null
+      - name: Compile
+        run: |
+          ./tectonic -X compile paper/main.tex 2>&1 | tee build.log
+          if grep -iE 'undefined|^error|multiply defined' build.log; then echo "RESULT PAPER: PROBLEMS"; exit 1; fi
+          grep -iE 'overfull' build.log | head -20 || true
+          echo "RESULT PAPER COMPILED: $(pdfinfo paper/main.pdf | awk '/^Pages/{print $2}') pages"
+      - name: Page images
+        run: |
+          mkdir pages && pdftoppm -r 100 -png paper/main.pdf pages/p
+          cd pages && montage p-*.png -tile 3x2 -geometry +4+4 m.png && ls
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paper
+          path: |
+            paper/main.pdf
+            pages/m*.png
+            build.log
