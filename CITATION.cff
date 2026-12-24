@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this paper or the program, please cite them as below. The conjecture discussed here is due to C. Akers, S. Hernández-Cuenca and P. Rath, arXiv:2108.07280. The dependence of the long distance mutual information of the free fermion on the shape of the regions is due to C. A. Agón, P. Bueno and H. Casini, arXiv:2105.11464."
+title: "Free fields and the monogamy of mutual information for arbitrary regions"
+authors:
+  - family-names: Canli
+    given-names: Arhan
+    affiliation: Quantavane
+    email: arhan@quantavane.com
+date-released: 2026-12-25
+version: "1.0"
+license: CC-BY-4.0
+repository-code: "https://github.com/arhancanli/quantavane-free-field-monogamy"
